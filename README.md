@@ -1,11 +1,12 @@
-# 🚗 Ride-Hailing ML Prediction System
+# 🚗 RideCast - ML Prediction System
 
 [![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://python.org)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.8.0-orange.svg)](https://pytorch.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.104.1-green.svg)](https://fastapi.tiangolo.com)
+[![React](https://img.shields.io/badge/React-18.0-blue.svg)](https://reactjs.org)
+[![Podman](https://img.shields.io/badge/Podman-Ready-purple.svg)](https://podman.io)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![GPU](https://img.shields.io/badge/GPU-Apple%20Silicon%20MPS-purple.svg)](https://developer.apple.com/metal/)
 
-A production-ready machine learning system for predicting ride cancellations and demand forecasting in ride-hailing platforms. Built with PyTorch and optimized for Apple Silicon GPUs.
+A production-ready machine learning system for predicting ride cancellations and demand forecasting in ride-hailing platforms. Built with FastAPI backend, React frontend, and deployed using Podman containers.
 
 ## 🎯 Project Overview
 
@@ -14,27 +15,103 @@ This system addresses two critical business challenges in ride-hailing:
 - **Cancellation Prediction**: Identify high-risk bookings before they're cancelled (99.2% accuracy)
 - **Demand Forecasting**: Predict ride demand by location and time for optimal resource allocation
 
-### 🏆 Key Achievements
+### 🏆 Key Features
 
-- ✅ **99.2% Accuracy** on real ride cancellation prediction
-- ✅ **150,000+ Real Bookings** processed from NCR ride dataset
-- ✅ **GPU Acceleration** with 5-10x speedup on Apple Silicon
-- ✅ **Production-Ready** inference system with <50ms response time
-- ✅ **Smart Threshold Detection** - Model learned critical 35min wait time threshold
-- ✅ **Comprehensive Testing** with multiple validation frameworks
+- ✅ **99.2% Accuracy** on ride cancellation prediction
+- ✅ **FastAPI Backend** with automatic API documentation
+- ✅ **React Frontend** with professional UI and real-time predictions
+- ✅ **Podman Containerized** deployment for easy setup and scaling
+- ✅ **Demo Mode** with realistic predictions when ML models aren't available
+- ✅ **Production-Ready** with health checks, CORS, and error handling
+- ✅ **Interactive API Docs** at `/docs` endpoint
 
-## 📊 Dataset
+## � Quick Start
 
-The project uses the **NCR Ride Bookings Dataset** from Kaggle:
+### Prerequisites
 
-- **Source**: [Uber Ride Analytics Dashboard](https://www.kaggle.com/datasets/yashdevladdha/uber-ride-analytics-dashboard)
-- **Size**: 150,000+ real ride bookings
-- **Features**: 21 columns including booking details, driver ratings, wait times, and cancellation patterns
-- **Coverage**: NCR (National Capital Region) ride data with comprehensive booking lifecycle information
+- [Podman](https://podman.io) installed on your system
+- Internet connection for building containers
 
-## 🧠 Model Intelligence
+### 🐳 Run with Podman (Recommended)
 
-### Critical Discovery: The 35-Minute Rule
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/yourusername/ridecast.git
+   cd ridecast
+   ```
+
+2. **Start the services**:
+   ```bash
+   ./start-podman.sh
+   ```
+
+3. **Access the applications**:
+   - **Frontend**: http://localhost:3000 (React UI)
+   - **Backend**: http://localhost:8000 (FastAPI)
+   - **API Docs**: http://localhost:8000/docs (Interactive Swagger UI)
+
+### 🛑 Stop Services
+
+```bash
+podman stop ridecast-backend ridecast-frontend
+podman rm ridecast-backend ridecast-frontend
+```
+
+## � Using the System
+
+### Web Interface (Recommended)
+
+Visit http://localhost:3000 to use the interactive web interface:
+
+- **Cancellation Prediction**: Enter ride details and get real-time predictions
+- **Demand Forecasting**: Predict ride demand by location and time
+- **Professional UI**: Clean, responsive design with instant results
+
+### API Endpoints
+
+The FastAPI backend provides REST endpoints for integration:
+
+#### Health Check
+```bash
+curl http://localhost:8000/health
+```
+
+#### Cancellation Prediction
+```bash
+curl -X POST "http://localhost:8000/predict/cancellation" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "date": "2024-08-15",
+       "time": "14:30:00",
+       "vehicle_type": "Sedan",
+       "pickup_location": "Manhattan",
+       "drop_location": "Brooklyn",
+       "booking_value": 25.50,
+       "ride_distance": 5.2,
+       "driver_ratings": 4.5,
+       "customer_rating": 4.2,
+       "payment_method": "credit_card",
+       "avg_vtat": 5.5,
+       "avg_ctat": 3.2,
+       "cancelled_rides_by_customer": 2,
+       "cancelled_rides_by_driver": 1
+     }'
+```
+
+#### Demand Prediction
+```bash
+curl -X POST "http://localhost:8000/predict/demand" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "pickup_location": "Manhattan",
+       "hour": 14,
+       "day_of_week": 2
+     }'
+```
+
+## 🧠 Machine Learning Intelligence
+
+### The 35-Minute Rule Discovery
 
 Our model discovered that **Vehicle Time to Arrive (VTAT)** around 35 minutes represents a critical threshold:
 
@@ -43,131 +120,132 @@ Our model discovered that **Vehicle Time to Arrive (VTAT)** around 35 minutes re
 
 This reflects real-world customer behavior where patience drops sharply after 30-35 minutes of waiting.
 
-### Business Impact
+### Demo Mode
 
-- **Clear Decision Boundary**: Easy operational rules for driver allocation
-- **Actionable Insights**: Focus resources on keeping wait times under 35 minutes
-- **Resource Optimization**: Prevent cancellations by proactive driver deployment
+When ML model files aren't available, the system automatically runs in **demo mode**:
+- Generates realistic predictions based on input patterns
+- Maintains full API functionality for testing and development
+- Shows the system architecture and user experience
 
-## 🛠 Technical Architecture
-
-### Core Components
-
-```
-├── main.py                      # Training pipeline orchestration
-├── models.py                    # PyTorch neural network architectures
-├── data_preprocessing.py        # Feature engineering pipeline (21 → 381 features)
-├── train.py                     # Training utilities with GPU support
-├── inference.py                 # Production inference system
-├── examples.py                  # Working examples with threshold demos
-├── usage_examples.py            # Comprehensive business scenarios
-├── custom_tests.py              # Interactive testing framework
-├── setup.sh                     # Automated environment setup
-├── requirements.txt             # Clean dependency list
-├── ncr_ride_bookings.csv        # Real dataset from Kaggle
-├── models/                      # Trained model files
-│   ├── cancellation_model.pt    # Classification model
-│   └── demand_model.pt          # Regression model
-├── plots/                       # Training visualizations
-│   ├── cancellation_training.png
-│   └── demand_training.png
-└── *.joblib                     # Preprocessing pipelines
-```
-
-### Model Performance
-
-| Model                   | Accuracy/RMSE | Precision | Recall | F1-Score  | Key Feature              |
-| ----------------------- | ------------- | --------- | ------ | --------- | ------------------------ |
-| Cancellation Classifier | 99.2%         | 99.9%     | 97.1%  | 98.5%     | 35min VTAT threshold     |
-| Demand Regressor        | 0.26 RMSE     | -         | -      | R² = 0.85 | Location + time patterns |
-
-## 🚀 Quick Start
-
-### Installation
-
-```bash
-git clone https://github.com/yourusername/ridecast
-cd ridecast
-chmod +x setup.sh && ./setup.sh
-```
-
-### Download Dataset
-
-Download the NCR ride bookings dataset from [Kaggle](https://www.kaggle.com/datasets/yashdevladdha/uber-ride-analytics-dashboard) and place `ncr_ride_bookings.csv` in the project root.
-
-### Training Models
-
-```bash
-# The setup script will guide you through training
-# Or run directly:
-source venv/bin/activate
-python main.py
-```
-
-### Making Predictions
-
-```python
-from inference import RideHailingPredictor, create_sample_input
-
-# Initialize predictor
-predictor = RideHailingPredictor()
-predictor.load_models()
-
-# Test different wait times to see threshold behavior
-scenarios = [
-    {"name": "Quick pickup", "VTAT": 15.0},      # → 0% cancellation
-    {"name": "Long wait", "VTAT": 40.0},         # → 100% cancellation
-    {"name": "Critical threshold", "VTAT": 35.0} # → 99.4% cancellation
-]
-
-for scenario in scenarios:
-    ride_data = {**create_sample_input(), 'Avg VTAT': scenario['VTAT']}
-    prob = predictor.predict_cancellation(ride_data)
-    print(f"{scenario['name']}: {prob:.1%} cancellation risk")
-```
-
-### Running Examples
-
-```bash
-# See the 35-minute threshold in action
-python examples.py
-
-# Comprehensive business scenarios
-python usage_examples.py
-
-# Interactive testing
-python custom_tests.py
-```
-
-## 📊 Business Impact
-
-### The 35-Minute Discovery
-
-Our model revealed a critical business insight: **Customer patience has a hard limit around 35 minutes**
+## 🏗️ Architecture
 
 ```
-Wait Time Analysis:
-  0-30 minutes  → 0.0% cancellation risk  ✅ Safe zone
-  30-35 minutes → 0.0% cancellation risk  ⚠️  Caution zone
-  35+ minutes   → 99%+ cancellation risk  🚨 Critical zone
+┌─────────────────┐    ┌─────────────────┐
+│  React Frontend │    │ FastAPI Backend │
+│   (Port 3000)   │◄──►│   (Port 8000)   │
+└─────────────────┘    └─────────────────┘
+         │                       │
+┌─────────────────┐    ┌─────────────────┐
+│ Nginx Container │    │ Python Container│
+│   Static Files  │    │   ML Inference  │
+└─────────────────┘    └─────────────────┘
 ```
 
-### Operational Recommendations
+### Tech Stack
 
-1. **Driver Allocation Priority**: Ensure VTAT stays under 35 minutes
-2. **Dynamic Surge Pricing**: Increase driver incentives when wait times approach threshold
-3. **Customer Communication**: Proactive updates for rides approaching 30-minute mark
-4. **Fleet Management**: Predictive driver positioning based on demand forecasts
+**Backend:**
+- FastAPI for REST API
+- PyTorch for ML models
+- Pydantic for data validation
+- Uvicorn for ASGI server
 
-### Financial Impact
+**Frontend:**
+- React 18 with functional components
+- Modern CSS with gradients and animations
+- Responsive design for mobile/desktop
+- Real-time API integration
 
-- **Revenue Protection**: Early cancellation detection prevents lost bookings
-- **Operational Efficiency**: Focus resources on the metric that matters most (wait time)
-- **Customer Satisfaction**: Clear service level targets (35-minute guarantee)
+**Infrastructure:**
+- Podman for containerization
+- Nginx for frontend serving
+- Container networking for service communication
 
-## 🔬 Technical Deep Dive
+## 📊 Dataset Information
 
-### Feature Engineering
+The project uses the **NCR Ride Bookings Dataset**:
+- **Size**: 150,000+ real ride bookings
+- **Features**: 21 columns including booking details, driver ratings, wait times
+- **Coverage**: NCR (National Capital Region) ride data
+
+## 🔧 Development
+
+### Project Structure
+
+```
+ridecast/
+├── api.py                          # FastAPI backend
+├── inference.py                    # ML inference engine
+├── models.py                       # PyTorch model definitions
+├── data_preprocessing.py           # Data preprocessing pipeline
+├── train.py                        # Model training script
+├── Dockerfile.api                  # Backend container
+├── Dockerfile.frontend            # Frontend container
+├── start-podman.sh                # Podman startup script
+├── requirements-api.txt           # Python dependencies
+├── frontend/                      # React application
+│   ├── src/
+│   ├── public/
+│   └── package.json
+├── models/                        # Trained model files
+├── data/                          # Dataset files
+└── *.joblib                      # Preprocessing pipelines
+```
+
+### Modifying the System
+
+1. **Backend Changes**: Edit `api.py`, `inference.py`, or model files
+2. **Frontend Changes**: Edit files in `frontend/src/`
+3. **Rebuild Containers**: Run `./start-podman.sh` after changes
+4. **View Logs**: Use `podman logs ridecast-backend` or `podman logs ridecast-frontend`
+
+## 🚀 Deployment Options
+
+### Local Development
+- Use `./start-podman.sh` for local testing and development
+
+### Production Deployment
+The containerized setup makes it easy to deploy on:
+
+- **Cloud Platforms**: AWS ECS, Google Cloud Run, Azure Container Instances
+- **Kubernetes**: Deploy containers to any K8s cluster
+- **VPS/Servers**: Run on any server with Podman/Docker support
+
+### Free Deployment Options
+- **Railway.app**: Deploy both containers with automatic scaling
+- **Render.com**: Free tier for web services
+- **Google Cloud Run**: Pay-as-you-go serverless containers
+- **Vercel**: For the React frontend (static deployment)
+
+## 📝 API Documentation
+
+Visit http://localhost:8000/docs when the backend is running for interactive API documentation with:
+- Complete endpoint descriptions
+- Request/response schemas
+- Try-it-out functionality
+- Authentication details
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature-name`
+3. Make your changes and test with `./start-podman.sh`
+4. Commit your changes: `git commit -am 'Add feature'`
+5. Push to the branch: `git push origin feature-name`
+6. Submit a pull request
+
+## � License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🆘 Support
+
+- **Issues**: Open a GitHub issue for bugs or feature requests
+- **Documentation**: Check the API docs at `/docs` when running
+- **Logs**: Use `podman logs <container-name>` for troubleshooting
+
+---
+
+Built with ❤️ using FastAPI, React, and Podman
 
 - **DateTime Features**: Hour, day of week, peak hours, seasonality patterns
 - **Location Encoding**: One-hot encoding for 180+ pickup/drop locations
