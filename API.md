@@ -10,12 +10,14 @@ Complete API reference for the RideCast machine learning prediction system.
 ## 🔍 Interactive Documentation
 
 When the API is running, visit these endpoints for interactive documentation:
+
 - **Swagger UI**: `http://localhost:8000/docs`
 - **ReDoc**: `http://localhost:8000/redoc`
 
 ## 🔧 Common Headers
 
 All POST requests require:
+
 ```http
 Content-Type: application/json
 ```
@@ -25,9 +27,11 @@ Content-Type: application/json
 ### 1. Health & Status
 
 #### `GET /health`
+
 Check API health and model status.
 
 **Response:**
+
 ```json
 {
   "status": "healthy",
@@ -38,9 +42,11 @@ Check API health and model status.
 ```
 
 #### `GET /`
+
 Basic API information.
 
 **Response:**
+
 ```json
 {
   "message": "Ride-Hailing ML Prediction API",
@@ -52,17 +58,19 @@ Basic API information.
 ### 2. Prediction Endpoints
 
 #### `POST /predict/cancellation`
+
 Predict ride cancellation probability.
 
 **Request Body:**
+
 ```json
 {
   "date": "2024-08-15",
-  "time": "14:30:00", 
+  "time": "14:30:00",
   "vehicle_type": "Sedan",
   "pickup_location": "Manhattan",
   "drop_location": "Brooklyn",
-  "booking_value": 25.50,
+  "booking_value": 25.5,
   "ride_distance": 5.2,
   "driver_ratings": 4.5,
   "customer_rating": 4.2,
@@ -75,6 +83,7 @@ Predict ride cancellation probability.
 ```
 
 **Response:**
+
 ```json
 {
   "cancellation_probability": 0.502,
@@ -88,27 +97,29 @@ Predict ride cancellation probability.
 
 **Field Descriptions:**
 
-| Field | Type | Description | Example |
-|-------|------|-------------|---------|
-| `date` | string | Ride date (YYYY-MM-DD) | "2024-08-15" |
-| `time` | string | Ride time (HH:MM:SS) | "14:30:00" |
-| `vehicle_type` | string | Vehicle type | "Car", "Auto", "Bike" |
-| `pickup_location` | string | Pickup location | "Manhattan" |
-| `drop_location` | string | Drop location | "Brooklyn" |
-| `booking_value` | float | Total booking cost | 25.50 |
-| `ride_distance` | float | Distance in km | 5.2 |
-| `driver_ratings` | float | Driver rating (1-5) | 4.5 |
-| `customer_rating` | float | Customer rating (1-5) | 4.2 |
-| `payment_method` | string | Payment method | "credit_card", "cash" |
-| `avg_vtat` | float | Avg vehicle time to arrive (min) | 5.5 |
-| `avg_ctat` | float | Avg customer time to arrive (min) | 3.2 |
-| `cancelled_rides_by_customer` | int | Past customer cancellations | 2 |
-| `cancelled_rides_by_driver` | int | Past driver cancellations | 1 |
+| Field                         | Type   | Description                       | Example               |
+| ----------------------------- | ------ | --------------------------------- | --------------------- |
+| `date`                        | string | Ride date (YYYY-MM-DD)            | "2024-08-15"          |
+| `time`                        | string | Ride time (HH:MM:SS)              | "14:30:00"            |
+| `vehicle_type`                | string | Vehicle type                      | "Car", "Auto", "Bike" |
+| `pickup_location`             | string | Pickup location                   | "Manhattan"           |
+| `drop_location`               | string | Drop location                     | "Brooklyn"            |
+| `booking_value`               | float  | Total booking cost                | 25.50                 |
+| `ride_distance`               | float  | Distance in km                    | 5.2                   |
+| `driver_ratings`              | float  | Driver rating (1-5)               | 4.5                   |
+| `customer_rating`             | float  | Customer rating (1-5)             | 4.2                   |
+| `payment_method`              | string | Payment method                    | "credit_card", "cash" |
+| `avg_vtat`                    | float  | Avg vehicle time to arrive (min)  | 5.5                   |
+| `avg_ctat`                    | float  | Avg customer time to arrive (min) | 3.2                   |
+| `cancelled_rides_by_customer` | int    | Past customer cancellations       | 2                     |
+| `cancelled_rides_by_driver`   | int    | Past driver cancellations         | 1                     |
 
 #### `POST /predict/demand`
+
 Predict ride demand for location and time.
 
 **Request Body:**
+
 ```json
 {
   "pickup_location": "Manhattan",
@@ -118,6 +129,7 @@ Predict ride demand for location and time.
 ```
 
 **Response:**
+
 ```json
 {
   "predicted_demand": 248.0,
@@ -127,27 +139,29 @@ Predict ride demand for location and time.
 
 **Field Descriptions:**
 
-| Field | Type | Description | Example |
-|-------|------|-------------|---------|
-| `pickup_location` | string | Location code | "CP", "Manhattan" |
-| `hour` | int | Hour of day (0-23) | 14 |
-| `day_of_week` | int | Day (0=Monday, 6=Sunday) | 2 |
+| Field             | Type   | Description              | Example           |
+| ----------------- | ------ | ------------------------ | ----------------- |
+| `pickup_location` | string | Location code            | "CP", "Manhattan" |
+| `hour`            | int    | Hour of day (0-23)       | 14                |
+| `day_of_week`     | int    | Day (0=Monday, 6=Sunday) | 2                 |
 
 #### `POST /predict/batch`
+
 Process multiple cancellation predictions.
 
 **Request Body:**
+
 ```json
 {
   "rides": [
     {
       "date": "2024-08-15",
-      "time": "14:30:00",
+      "time": "14:30:00"
       // ... other ride fields
     },
     {
-      "date": "2024-08-15", 
-      "time": "15:00:00",
+      "date": "2024-08-15",
+      "time": "15:00:00"
       // ... other ride fields
     }
   ]
@@ -155,6 +169,7 @@ Process multiple cancellation predictions.
 ```
 
 **Response:**
+
 ```json
 {
   "predictions": [
@@ -165,7 +180,7 @@ Process multiple cancellation predictions.
     },
     {
       "cancellation_probability": 0.876,
-      "risk_level": "High", 
+      "risk_level": "High",
       "binary_prediction": "Will Cancel"
     }
   ],
@@ -180,22 +195,26 @@ Process multiple cancellation predictions.
 ### 3. Example & Demo Endpoints
 
 #### `GET /examples/ride`
+
 Get sample ride data for testing.
 
 **Response:**
+
 ```json
 {
   "date": "2024-01-15",
   "time": "08:30:00",
-  "vehicle_type": "Car",
+  "vehicle_type": "Car"
   // ... complete sample data
 }
 ```
 
 #### `GET /examples/demand`
+
 Get sample demand data for testing.
 
 **Response:**
+
 ```json
 {
   "pickup_location": "CP",
@@ -205,9 +224,11 @@ Get sample demand data for testing.
 ```
 
 #### `GET /demo/threshold`
+
 Demonstrate the 35-minute wait time threshold discovery.
 
 **Response:**
+
 ```json
 [
   {
@@ -216,7 +237,7 @@ Demonstrate the 35-minute wait time threshold discovery.
     "risk_level": "Low"
   },
   {
-    "scenario": "Critical threshold (35 min)", 
+    "scenario": "Critical threshold (35 min)",
     "cancellation_probability": 0.994,
     "risk_level": "Critical"
   },
@@ -231,6 +252,7 @@ Demonstrate the 35-minute wait time threshold discovery.
 ## 🚨 Error Responses
 
 ### Standard Error Format
+
 ```json
 {
   "detail": "Error description",
@@ -241,15 +263,16 @@ Demonstrate the 35-minute wait time threshold discovery.
 
 ### Common Error Codes
 
-| Code | Status | Description |
-|------|--------|-------------|
-| `VALIDATION_ERROR` | 422 | Invalid request data |
-| `MODEL_NOT_LOADED` | 503 | ML models unavailable |
-| `INTERNAL_ERROR` | 500 | Server error |
-| `NOT_FOUND` | 404 | Endpoint not found |
-| `METHOD_NOT_ALLOWED` | 405 | Wrong HTTP method |
+| Code                 | Status | Description           |
+| -------------------- | ------ | --------------------- |
+| `VALIDATION_ERROR`   | 422    | Invalid request data  |
+| `MODEL_NOT_LOADED`   | 503    | ML models unavailable |
+| `INTERNAL_ERROR`     | 500    | Server error          |
+| `NOT_FOUND`          | 404    | Endpoint not found    |
+| `METHOD_NOT_ALLOWED` | 405    | Wrong HTTP method     |
 
 ### Example Validation Error
+
 ```json
 {
   "detail": [
@@ -266,12 +289,14 @@ Demonstrate the 35-minute wait time threshold discovery.
 ## 🔄 Response Formats
 
 ### Risk Levels
+
 - **Low**: 0.0 - 0.3 probability
-- **Medium**: 0.3 - 0.7 probability  
+- **Medium**: 0.3 - 0.7 probability
 - **High**: 0.7 - 0.9 probability
 - **Critical**: 0.9 - 1.0 probability
 
 ### Demand Levels
+
 - **Low**: < 100 rides
 - **Medium**: 100 - 200 rides
 - **High**: > 200 rides
@@ -287,6 +312,7 @@ When ML models aren't available, the API runs in **demo mode**:
 - ⚡ Fast response times
 
 **Demo mode indicators:**
+
 - Health endpoint shows `models_loaded: true` (demo models)
 - Logs show "Using demo mode prediction"
 - Predictions are randomized but realistic
@@ -294,6 +320,7 @@ When ML models aren't available, the API runs in **demo mode**:
 ## 🔧 Integration Examples
 
 ### Python
+
 ```python
 import requests
 
@@ -316,18 +343,19 @@ print(f"Risk: {prediction['risk_level']}")
 ```
 
 ### JavaScript
+
 ```javascript
 // Fetch prediction
-const response = await fetch('http://localhost:8000/predict/cancellation', {
-  method: 'POST',
+const response = await fetch("http://localhost:8000/predict/cancellation", {
+  method: "POST",
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    date: '2024-08-15',
-    time: '14:30:00',
+    date: "2024-08-15",
+    time: "14:30:00",
     // ... other fields
-  })
+  }),
 });
 
 const prediction = await response.json();
@@ -335,6 +363,7 @@ console.log(`Cancellation probability: ${prediction.cancellation_probability}`);
 ```
 
 ### curl
+
 ```bash
 # Quick health check
 curl http://localhost:8000/health
@@ -344,7 +373,7 @@ curl -X POST "http://localhost:8000/predict/cancellation" \
      -H "Content-Type: application/json" \
      -d '{"date": "2024-08-15", "time": "14:30:00", ...}'
 
-# Get sample data  
+# Get sample data
 curl http://localhost:8000/examples/ride
 ```
 
@@ -376,6 +405,7 @@ Currently the API is open. For production, consider adding:
 ### Health Check Details
 
 The `/health` endpoint provides:
+
 - **API status**: Always "healthy" if responding
 - **Model status**: `true` if models loaded (including demo mode)
 - **Version**: Current API version

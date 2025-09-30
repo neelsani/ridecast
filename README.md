@@ -35,12 +35,14 @@ This system addresses two critical business challenges in ride-hailing:
 ### 🐳 Run with Podman (Recommended)
 
 1. **Clone the repository**:
+
    ```bash
    git clone https://github.com/yourusername/ridecast.git
    cd ridecast
    ```
 
 2. **Start the services**:
+
    ```bash
    ./start-podman.sh
    ```
@@ -72,11 +74,13 @@ Visit http://localhost:3000 to use the interactive web interface:
 The FastAPI backend provides REST endpoints for integration:
 
 #### Health Check
+
 ```bash
 curl http://localhost:8000/health
 ```
 
 #### Cancellation Prediction
+
 ```bash
 curl -X POST "http://localhost:8000/predict/cancellation" \
      -H "Content-Type: application/json" \
@@ -99,6 +103,7 @@ curl -X POST "http://localhost:8000/predict/cancellation" \
 ```
 
 #### Demand Prediction
+
 ```bash
 curl -X POST "http://localhost:8000/predict/demand" \
      -H "Content-Type: application/json" \
@@ -123,6 +128,7 @@ This reflects real-world customer behavior where patience drops sharply after 30
 ### Demo Mode
 
 When ML model files aren't available, the system automatically runs in **demo mode**:
+
 - Generates realistic predictions based on input patterns
 - Maintains full API functionality for testing and development
 - Shows the system architecture and user experience
@@ -144,18 +150,21 @@ When ML model files aren't available, the system automatically runs in **demo mo
 ### Tech Stack
 
 **Backend:**
+
 - FastAPI for REST API
 - PyTorch for ML models
 - Pydantic for data validation
 - Uvicorn for ASGI server
 
 **Frontend:**
+
 - React 18 with functional components
 - Modern CSS with gradients and animations
 - Responsive design for mobile/desktop
 - Real-time API integration
 
 **Infrastructure:**
+
 - Podman for containerization
 - Nginx for frontend serving
 - Container networking for service communication
@@ -163,6 +172,7 @@ When ML model files aren't available, the system automatically runs in **demo mo
 ## 📊 Dataset Information
 
 The project uses the **NCR Ride Bookings Dataset**:
+
 - **Size**: 150,000+ real ride bookings
 - **Features**: 21 columns including booking details, driver ratings, wait times
 - **Coverage**: NCR (National Capital Region) ride data
@@ -201,9 +211,11 @@ ridecast/
 ## 🚀 Deployment Options
 
 ### Local Development
+
 - Use `./start-podman.sh` for local testing and development
 
 ### Production Deployment
+
 The containerized setup makes it easy to deploy on:
 
 - **Cloud Platforms**: AWS ECS, Google Cloud Run, Azure Container Instances
@@ -211,6 +223,7 @@ The containerized setup makes it easy to deploy on:
 - **VPS/Servers**: Run on any server with Podman/Docker support
 
 ### Free Deployment Options
+
 - **Railway.app**: Deploy both containers with automatic scaling
 - **Render.com**: Free tier for web services
 - **Google Cloud Run**: Pay-as-you-go serverless containers
@@ -219,6 +232,7 @@ The containerized setup makes it easy to deploy on:
 ## 📝 API Documentation
 
 Visit http://localhost:8000/docs when the backend is running for interactive API documentation with:
+
 - Complete endpoint descriptions
 - Request/response schemas
 - Try-it-out functionality

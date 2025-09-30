@@ -14,19 +14,21 @@ This guide covers all deployment options for the RideCast ML prediction system, 
 ### Quick Start
 
 1. **Clone and enter directory**:
+
    ```bash
    git clone https://github.com/yourusername/ridecast.git
    cd ridecast
    ```
 
 2. **Start all services**:
+
    ```bash
    ./start-podman.sh
    ```
 
 3. **Access applications**:
    - Frontend: http://localhost:3000
-   - Backend API: http://localhost:8000  
+   - Backend API: http://localhost:8000
    - API Docs: http://localhost:8000/docs
 
 ### Container Management
@@ -77,6 +79,7 @@ chmod +x start-docker.sh
 Railway provides excellent container support with automatic scaling:
 
 1. **Prepare for deployment**:
+
    ```bash
    # Create railway.json
    echo '{
@@ -91,6 +94,7 @@ Railway provides excellent container support with automatic scaling:
    ```
 
 2. **Deploy backend**:
+
    - Push code to GitHub
    - Connect Railway to your repository
    - Select the backend service
@@ -114,7 +118,7 @@ gcloud run deploy ridecast-backend \
   --region us-central1 \
   --allow-unauthenticated
 
-# Build and push frontend  
+# Build and push frontend
 gcloud builds submit --tag gcr.io/YOUR_PROJECT/ridecast-frontend -f Dockerfile.frontend .
 
 # Deploy frontend
@@ -128,6 +132,7 @@ gcloud run deploy ridecast-frontend \
 ### 3. Render.com (Free Tier Available)
 
 1. **Backend deployment**:
+
    - Connect GitHub repository
    - Choose "Web Service"
    - Set build command: `pip install -r requirements-api.txt`
@@ -177,11 +182,13 @@ az container create \
 ### Environment Variables
 
 **Backend (`api.py`):**
+
 - `PORT`: Server port (default: 8000)
 - `HOST`: Server host (default: 0.0.0.0)
 - `LOG_LEVEL`: Logging level (default: INFO)
 
 **Frontend:**
+
 - `REACT_APP_API_URL`: Backend API URL for production
 
 ### Production Configurations
@@ -189,6 +196,7 @@ az container create \
 **For production deployment, update:**
 
 1. **CORS origins** in `api.py`:
+
    ```python
    app.add_middleware(
        CORSMiddleware,
@@ -201,7 +209,8 @@ az container create \
 
 2. **API base URL** in React frontend:
    ```javascript
-   const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://your-backend-api.com';
+   const API_BASE_URL =
+     process.env.REACT_APP_API_URL || "https://your-backend-api.com";
    ```
 
 ## 🔒 Security Considerations
@@ -237,6 +246,7 @@ The API includes health check endpoints:
 ### Logging
 
 **View container logs:**
+
 ```bash
 # Backend logs
 podman logs -f ridecast-backend
@@ -246,6 +256,7 @@ podman logs -f ridecast-frontend
 ```
 
 **In production, configure log aggregation:**
+
 - **Google Cloud**: Cloud Logging
 - **AWS**: CloudWatch
 - **Azure**: Monitor Logs
@@ -256,6 +267,7 @@ podman logs -f ridecast-frontend
 ### Common Issues
 
 **1. Containers not starting:**
+
 ```bash
 # Check if ports are in use
 lsof -i :3000
@@ -266,16 +278,19 @@ podman rm -f ridecast-backend ridecast-frontend
 ```
 
 **2. Frontend can't reach backend:**
+
 - Check CORS configuration
 - Verify API URL in frontend code
 - Ensure backend is accessible
 
 **3. Model loading issues:**
+
 - System automatically falls back to demo mode
 - Check logs: `podman logs ridecast-backend`
 - Verify model files exist in container
 
 **4. Memory issues:**
+
 ```bash
 # Check container resource usage
 podman stats
@@ -287,16 +302,19 @@ podman run --memory=1g --name ridecast-backend ...
 ### Performance Optimization
 
 **1. Container optimization:**
+
 - Use multi-stage builds (already implemented)
 - Minimize image layers
 - Use `.dockerignore` files
 
 **2. Backend optimization:**
+
 - Enable response compression
 - Use async endpoints where possible
 - Implement connection pooling
 
 **3. Frontend optimization:**
+
 - Enable static file compression
 - Use CDN for static assets
 - Implement caching headers
@@ -306,6 +324,7 @@ podman run --memory=1g --name ridecast-backend ...
 ### Horizontal Scaling
 
 **With Kubernetes:**
+
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -322,13 +341,14 @@ spec:
         app: ridecast-backend
     spec:
       containers:
-      - name: backend
-        image: ridecast-backend
-        ports:
-        - containerPort: 8000
+        - name: backend
+          image: ridecast-backend
+          ports:
+            - containerPort: 8000
 ```
 
 **With Docker Swarm:**
+
 ```bash
 docker service create \
   --name ridecast-backend \
@@ -344,6 +364,7 @@ Use a load balancer (nginx, HAProxy, or cloud load balancer) to distribute traff
 ## 🎯 Deployment Checklist
 
 **Pre-deployment:**
+
 - [ ] Code tested locally with `./start-podman.sh`
 - [ ] Environment variables configured
 - [ ] CORS settings updated for production domain
@@ -351,6 +372,7 @@ Use a load balancer (nginx, HAProxy, or cloud load balancer) to distribute traff
 - [ ] Frontend API URL updated
 
 **Post-deployment:**
+
 - [ ] Health checks passing
 - [ ] Frontend loads correctly
 - [ ] API endpoints working

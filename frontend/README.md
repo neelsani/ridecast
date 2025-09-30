@@ -21,7 +21,7 @@ React-based web interface for the RideCast ML prediction system.
 
 ### Prerequisites
 
-- Node.js 18+ 
+- Node.js 18+
 - npm or yarn
 
 ### Local Development
@@ -60,11 +60,13 @@ podman run -d --name ridecast-frontend -p 3000:80 ridecast-frontend
 ## 📱 Components
 
 ### Main App (`App.js`)
+
 - Complete single-page application
 - Handles all prediction forms and results
 - Manages API communication and state
 
 ### Styling (`index.css`)
+
 - Modern CSS with custom properties
 - Responsive design breakpoints
 - Professional color scheme and typography
@@ -74,15 +76,15 @@ podman run -d --name ridecast-frontend -p 3000:80 ridecast-frontend
 The frontend connects to the FastAPI backend:
 
 ```javascript
-const API_BASE_URL = 'http://localhost:8000';
+const API_BASE_URL = "http://localhost:8000";
 
 // Example API call
 const response = await fetch(`${API_BASE_URL}/predict/cancellation`, {
-  method: 'POST',
+  method: "POST",
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
-  body: JSON.stringify(formData)
+  body: JSON.stringify(formData),
 });
 ```
 
@@ -122,17 +124,19 @@ REACT_APP_API_URL=https://your-backend-api.com
 Update the API URL in `App.js` for production:
 
 ```javascript
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:8000";
 ```
 
 ## 🚀 Deployment Options
 
 ### Static Hosting (Recommended)
+
 - **Vercel**: `npx vercel` in frontend directory
 - **Netlify**: Drag and drop `build/` folder
 - **GitHub Pages**: Use `gh-pages` package
 
 ### Container Deployment
+
 - **Railway**: Deploy with Dockerfile.frontend
 - **Google Cloud Run**: Container-based deployment
 - **AWS ECS**: Production container orchestration
@@ -140,6 +144,7 @@ const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
 ## 📱 Mobile Experience
 
 The frontend is optimized for mobile with:
+
 - Touch-friendly form inputs
 - Responsive breakpoints
 - Fast loading performance
@@ -148,6 +153,7 @@ The frontend is optimized for mobile with:
 ## 🎯 Future Enhancements
 
 Potential improvements:
+
 - [ ] Dark mode toggle
 - [ ] Form data persistence
 - [ ] Historical predictions view

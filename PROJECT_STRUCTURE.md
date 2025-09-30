@@ -46,6 +46,7 @@ ridecast/
 ## 🧹 Cleaned Up Files
 
 **Removed unnecessary files:**
+
 - ❌ `docker-compose.yml` (using Podman instead)
 - ❌ `podman-compose.yml` (using native Podman)
 - ❌ `podman-setup.sh` / `podman-run.sh` (replaced with `start-podman.sh`)
@@ -59,6 +60,7 @@ ridecast/
 ## 🚀 Key Files
 
 ### Essential for Deployment
+
 - **`start-podman.sh`**: One-command deployment
 - **`Dockerfile.api`**: Backend container configuration
 - **`Dockerfile.frontend`**: Frontend container configuration
@@ -66,17 +68,20 @@ ridecast/
 - **`requirements-api.txt`**: Python dependencies
 
 ### Core ML System
+
 - **`inference.py`**: Production ML inference
 - **`models.py`**: PyTorch model architectures
 - **`data_preprocessing.py`**: Feature engineering
 - **`*.joblib`**: Trained preprocessing pipelines
 
 ### Frontend Application
+
 - **`frontend/src/App.js`**: Main React component
 - **`frontend/package.json`**: Node.js dependencies
 - **`frontend/README.md`**: Frontend documentation
 
 ### Documentation
+
 - **`README.md`**: Complete project overview
 - **`API.md`**: Detailed API documentation
 - **`DEPLOYMENT.md`**: Deployment guide
@@ -93,6 +98,7 @@ ridecast/
 ## 🎯 Next Steps
 
 The project is now ready for:
+
 1. **Local Development**: Run `./start-podman.sh`
 2. **Production Deployment**: Follow `DEPLOYMENT.md`
 3. **API Integration**: Use `API.md` reference
